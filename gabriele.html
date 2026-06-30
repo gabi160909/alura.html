@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards - IA na Vida das Crianças</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#74b9ff,#a29bfe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(2,300px);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    transition:0.3s;
+    text-align:center;
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+h2{
+    color:#2d3436;
+}
+
+p{
+    font-size:18px;
+    color:#444;
+    font-weight:bold;
+}
+
+.info{
+    margin-top:15px;
+    font-size:14px;
+    color:#0984e3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="card" onclick="revelar(this)">
+<h2>Flashcard 1</h2>
+<p class="texto"
+data-correto="A inteligência artificial pode ajudar as crianças a aprender de forma divertida.">
+forma inteligência ajudar aprender divertida. artificial crianças A as de pode a
+</p>
+<div class="info">Clique para organizar a frase.</div>
+</div>
+
+<div class="card" onclick="revelar(this)">
+<h2>Flashcard 2</h2>
+<p class="texto"
+data-correto="É importante usar a inteligência artificial com responsabilidade e supervisão dos adultos.">
+responsabilidade importante inteligência dos adultos. usar artificial supervisão É a e com
+</p>
+<div class="info">Clique para organizar a frase.</div>
+</div>
+
+<div class="card" onclick="revelar(this)">
+<h2>Flashcard 3</h2>
+<p class="texto"
+data-correto="A inteligência artificial pode responder perguntas e estimular a curiosidade das crianças.">
+estimular inteligência perguntas artificial curiosidade responder crianças. A pode e das a
+</p>
+<div class="info">Clique para organizar a frase.</div>
+</div>
+
+<div class="card" onclick="revelar(this)">
+<h2>Flashcard 4</h2>
+<p class="texto"
+data-correto="As crianças devem equilibrar o uso da inteligência artificial com brincadeiras e estudos.">
+uso inteligência estudos. da brincadeiras crianças devem equilibrar artificial As o com e
+</p>
+<div class="info">Clique para organizar a frase.</div>
+</div>
+
+</div>
+
+<script>
+function revelar(card){
+    let texto = card.querySelector(".texto");
+
+    if(texto.innerHTML === texto.dataset.correto){
+        return;
+    }
+
+    texto.innerHTML = texto.dataset.correto;
+    card.style.background="#dff9fb";
+}
+</script>
+
+</body>
+</html>
